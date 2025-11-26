@@ -11,7 +11,7 @@ cap = cv2.VideoCapture(source)
 save_vid = True
 if save_vid:
     fourcc = cv2.VideoWriter_fourcc(*'mp4v')
-    out = cv2.VideoWriter('output2.mp4', fourcc, cap.get(cv2.CAP_PROP_FPS), (int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))))
+    out = cv2.VideoWriter('output3.MOV', fourcc, cap.get(cv2.CAP_PROP_FPS), (int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))))
 
 if cap.isOpened():
     print('haa')
@@ -32,6 +32,10 @@ while cap.isOpened():
 
         # Display the annotated frame
         cv2.imshow("YOLO Inference", annotated_frame)
+
+        # Write the processed frame to the output video
+        if save_vid:
+            out.write(annotated_frame)
 
         # Break the loop if 'q' is pressed
         if cv2.waitKey(1) & 0xFF == ord("q"):
